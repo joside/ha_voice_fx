@@ -1,0 +1,55 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a voice effect",
+        "description": "Creates an additional text-to-speech engine. The original one stays unchanged.",
+        "data": {
+          "name": "Name",
+          "source": "Text-to-speech engine",
+          "effect": "Effect",
+          "strength": "Strength",
+          "voice": "Voice",
+          "pitch": "Pitch of the engine",
+          "speed": "Speed of the engine"
+        },
+        "data_description": {
+          "strength": "0 % leaves the speech unchanged.",
+          "voice": "Voice name as used by the engine. Leave empty for its default.",
+          "pitch": "Pitch and speed are only passed on if the engine supports them, such as Google Cloud."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Add a voice effect",
+        "data": {
+          "source": "Text-to-speech engine",
+          "effect": "Effect",
+          "strength": "Strength",
+          "voice": "Voice",
+          "pitch": "Pitch of the engine",
+          "speed": "Speed of the engine"
+        },
+        "data_description": {
+          "strength": "0 % leaves the speech unchanged.",
+          "voice": "Voice name as used by the engine. Leave empty for its default.",
+          "pitch": "Pitch and speed are only passed on if the engine supports them, such as Google Cloud."
+        }
+      }
+    }
+  },
+  "selector": {
+    "effect": {
+      "options": {
+        "dwarf": "Dwarf",
+        "collective": "Collective (many voices as one)",
+        "giant": "Giant",
+        "robot": "Robot",
+        "radio": "Two-way radio"
+      }
+    }
+  }
+}

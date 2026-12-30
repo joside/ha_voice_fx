@@ -1,0 +1,55 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Stimmeffekt hinzufügen",
+        "description": "Legt eine zusätzliche Sprachausgabe an. Die ursprüngliche bleibt unverändert.",
+        "data": {
+          "name": "Name",
+          "source": "Sprachausgabe",
+          "effect": "Effekt",
+          "strength": "Stärke",
+          "voice": "Stimme",
+          "pitch": "Tonhöhe der Sprachausgabe",
+          "speed": "Tempo der Sprachausgabe"
+        },
+        "data_description": {
+          "strength": "Bei 0 % bleibt die Sprache unverändert.",
+          "voice": "Name der Stimme bei der Sprachausgabe. Leer lassen für deren Standardstimme.",
+          "pitch": "Tonhöhe und Tempo werden nur weitergegeben, wenn die Sprachausgabe sie kennt, zum Beispiel Google Cloud."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Stimmeffekt hinzufügen",
+        "data": {
+          "source": "Sprachausgabe",
+          "effect": "Effekt",
+          "strength": "Stärke",
+          "voice": "Stimme",
+          "pitch": "Tonhöhe der Sprachausgabe",
+          "speed": "Tempo der Sprachausgabe"
+        },
+        "data_description": {
+          "strength": "Bei 0 % bleibt die Sprache unverändert.",
+          "voice": "Name der Stimme bei der Sprachausgabe. Leer lassen für deren Standardstimme.",
+          "pitch": "Tonhöhe und Tempo werden nur weitergegeben, wenn die Sprachausgabe sie kennt, zum Beispiel Google Cloud."
+        }
+      }
+    }
+  },
+  "selector": {
+    "effect": {
+      "options": {
+        "dwarf": "Zwerg",
+        "collective": "Kollektiv (viele Stimmen wie eine)",
+        "giant": "Riese",
+        "robot": "Roboter",
+        "radio": "Funkgerät"
+      }
+    }
+  }
+}

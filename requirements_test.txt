@@ -1,0 +1,6 @@
+pytest-homeassistant-custom-component
+ha-ffmpeg
+mutagen
+hassil
+home-assistant-intents
+PyTurboJPEG

@@ -1,0 +1,13 @@
+{
+  "domain": "voice_fx",
+  "name": "Voice FX",
+  "codeowners": ["@joside"],
+  "config_flow": true,
+  "dependencies": ["ffmpeg", "tts"],
+  "documentation": "https://github.com/joside/ha_voice_fx#readme",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/joside/ha_voice_fx/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
