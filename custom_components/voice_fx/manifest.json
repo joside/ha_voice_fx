@@ -1,6 +1,7 @@
 {
   "domain": "voice_fx",
   "name": "Voice FX",
+  "categories": ["ai_voice.speech"],
   "codeowners": ["@joside"],
   "config_flow": true,
   "dependencies": ["ffmpeg", "tts"],
