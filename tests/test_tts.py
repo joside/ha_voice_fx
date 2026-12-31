@@ -1,5 +1,7 @@
 """Tests for the TTS entity."""
 
+from unittest.mock import patch
+
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
@@ -37,6 +39,27 @@ async def test_speak(hass: HomeAssistant, source) -> None:
     assert audio and audio != source.audio
     # Our own options stay here, the engine only sees what it knows
     assert source.calls == [("Hallo", "de-DE", {"voice": "a", "pitch": 12})]
+
+
+async def test_source_is_used_through_the_public_api(hass: HomeAssistant, source) -> None:
+    await _setup(hass)
+    with patch(
+        "custom_components.voice_fx.tts.async_create_stream", wraps=tts.async_create_stream
+    ) as create_stream:
+        await _speak(hass)
+    create_stream.assert_called_once_with(
+        hass, SOURCE, "de-DE", {"voice": "a", "pitch": 12}
+    )
+
+
+async def test_uncached_message_stays_off_the_disk(hass: HomeAssistant, source, tmp_path) -> None:
+    await _setup(hass)
+    await tts.async_get_media_source_audio(
+        hass, tts.generate_media_source_id(hass, "Hallo", ENTITY, "de-DE", None, cache=False)
+    )
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert len(source.calls) == 1
+    assert not list(tmp_path.glob("*.mp3"))
 
 
 async def test_options_per_call(hass: HomeAssistant, source) -> None:

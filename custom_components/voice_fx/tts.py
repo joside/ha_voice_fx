@@ -17,9 +17,9 @@ from homeassistant.components.tts import (
     TextToSpeechEntity,
     TtsAudioType,
     Voice,
+    async_create_stream,
 )
 from homeassistant.components.tts.const import DATA_COMPONENT
-from homeassistant.components.tts.entity import TTSAudioRequest
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError, PlatformNotReady
@@ -97,13 +97,6 @@ class VoiceFxEntity(TextToSpeechEntity):
             },
         }
 
-    def _get_source(self) -> TextToSpeechEntity:
-        """Look the source up each time, since it may have been reloaded."""
-        source = self.hass.data[DATA_COMPONENT].get_entity(self._source_id)
-        if source is None or source is self:
-            raise HomeAssistantError(f"{self._source_id} is not available")
-        return source
-
     @callback
     def async_get_supported_voices(self, language: str) -> list[Voice] | None:
         """Offer the voices of the source."""
@@ -128,10 +121,13 @@ class VoiceFxEntity(TextToSpeechEntity):
         async def message_gen() -> AsyncGenerator[str]:
             yield message
 
-        response = await self._get_source().internal_async_stream_tts_audio(
-            TTSAudioRequest(language, settings, message_gen())
-        )
-        audio = b"".join([chunk async for chunk in response.data_gen])
+        if self._source_id == self.entity_id:
+            raise HomeAssistantError("The source must be another entity")
+        stream = async_create_stream(self.hass, self._source_id, language, settings)
+        # Unlike async_set_message, this does not store the source audio on disk,
+        # which would also happen for messages that are not to be cached
+        stream.async_set_message_stream(message_gen())
+        audio = b"".join([chunk async for chunk in stream.async_stream_result()])
         return "mp3", await self._async_apply(audio, graph)
 
     async def _async_apply(self, audio: bytes, graph: str) -> bytes:
